@@ -1,25 +1,7 @@
-import {
-  OPENWEATHERMAP_API_KEY,
-  OPENWEATHERMAP_BASE_URL,
-  OPENWEATHERMAP_ICON_URL,
-} from "./config.js";
+import { fetchWeather, OPENWEATHERMAP_API_KEY, OPENWEATHERMAP_ICON_URL } from "./api.js";
+import { escapeHtml, readStorage, setStatus, writeStorage } from "./utils.js";
 
 const storageKey = "api-lab-last-city";
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function setStatus(element, message, isError = false) {
-  if (!element) return;
-  element.textContent = message;
-  element.classList.toggle("is-error", isError);
-}
 
 function renderPlaceholder(output, message) {
   if (!output) return;
@@ -46,7 +28,9 @@ function renderWeather(output, data) {
       <img
         class="weather-icon"
         src="${OPENWEATHERMAP_ICON_URL}/${icon}@2x.png"
-        alt="${escapeHtml(description)}">
+        alt="${escapeHtml(description)}"
+        loading="lazy"
+        decoding="async">
     </div>
     <div class="weather-stats">
       <article class="weather-stat">
@@ -67,33 +51,6 @@ function renderWeather(output, data) {
       </article>
     </div>
   `;
-}
-
-async function fetchWeather(city) {
-  const url = new URL(OPENWEATHERMAP_BASE_URL);
-  url.searchParams.set("q", city);
-  url.searchParams.set("appid", OPENWEATHERMAP_API_KEY);
-  url.searchParams.set("units", "metric");
-
-  let response;
-  try {
-    response = await fetch(url.toString(), { headers: { Accept: "application/json" } });
-  } catch {
-    throw new Error("Network error. Please check your connection.");
-  }
-
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("The weather API returned invalid JSON.");
-  }
-
-  if (!response.ok || Number(data.cod) !== 200) {
-    throw new Error(data?.message || `Weather request failed (${response.status})`);
-  }
-
-  return data;
 }
 
 export function initWeatherApp() {
@@ -125,7 +82,7 @@ export function initWeatherApp() {
 
     try {
       const data = await fetchWeather(trimmed);
-      localStorage.setItem(storageKey, trimmed);
+      writeStorage(storageKey, trimmed);
       input.value = trimmed;
       renderWeather(output, data);
       setStatus(status, `Showing weather for ${data.name || trimmed}.`);
@@ -146,7 +103,7 @@ export function initWeatherApp() {
     searchWeather(input.value);
   });
 
-  const storedCity = localStorage.getItem(storageKey);
+  const storedCity = readStorage(storageKey, "");
   if (storedCity) {
     input.value = storedCity;
     void searchWeather(storedCity, true);

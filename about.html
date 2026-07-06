@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About ApexPlanet - introduction, skills, mission, vision, and gallery for the internship website.">
+  <meta name="description" content="Learn more about ApexPlanet, the skills behind the project, the mission and vision, and the supporting gallery.">
+  <meta name="keywords" content="ApexPlanet, about page, portfolio, front-end skills, semantic HTML, responsive design">
+  <meta name="author" content="ApexPlanet">
+  <meta property="og:title" content="ApexPlanet | About">
+  <meta property="og:description" content="Learn more about ApexPlanet, the skills behind the project, the mission and vision, and the supporting gallery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/favicon.svg">
+  <meta name="theme-color" content="#0f766e">
   <title>ApexPlanet | About</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,7 +46,7 @@
       <div class="nav-panel" id="primary-navigation" data-nav-panel>
         <nav class="site-nav" aria-label="Primary">
           <a href="index.html">Home</a>
-          <a class="active" href="about.html">About</a>
+          <a class="active" href="about.html" aria-current="page">About</a>
           <a href="services.html">Services</a>
           <a href="weather.html">Weather</a>
           <a href="todo.html">Todo</a>
@@ -59,7 +70,7 @@
     <section class="section-pad section-alt">
       <div class="container split-layout about-split">
         <article class="card about-profile">
-          <img src="images/profile.svg" alt="Professional profile illustration">
+          <img src="images/profile.svg" alt="Professional profile illustration" decoding="async">
           <h2>Student / Developer Introduction</h2>
           <p>
             I am an aspiring web developer building responsive, user-friendly interfaces with semantic HTML and modern CSS techniques.
@@ -80,9 +91,9 @@
           <table class="skills-table">
             <caption>Proficiency overview</caption>
             <thead>
-              <tr>
-                <th>Area</th>
-                <th>Level</th>
+            <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Level</th>
               </tr>
             </thead>
             <tbody>
@@ -127,15 +138,15 @@
 
         <div class="grid gallery-grid">
           <figure class="card gallery-item">
-            <img src="images/gallery-team.svg" alt="Team collaboration illustration">
+            <img src="images/gallery-team.svg" alt="Team collaboration illustration" loading="lazy" decoding="async">
             <figcaption>Collaboration mindset</figcaption>
           </figure>
           <figure class="card gallery-item">
-            <img src="images/gallery-growth.svg" alt="Growth and analytics illustration">
+            <img src="images/gallery-growth.svg" alt="Growth and analytics illustration" loading="lazy" decoding="async">
             <figcaption>Business growth focus</figcaption>
           </figure>
           <figure class="card gallery-item">
-            <img src="images/gallery-brand.svg" alt="Brand strategy illustration">
+            <img src="images/gallery-brand.svg" alt="Brand strategy illustration" loading="lazy" decoding="async">
             <figcaption>Brand presentation</figcaption>
           </figure>
         </div>
@@ -178,6 +189,6 @@
   </footer>
 
   <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">Top</button>
-  <script src="js/script.js" defer></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

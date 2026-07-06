@@ -4,7 +4,7 @@ A responsive multi-page project built with **HTML**, **CSS**, and **vanilla Java
 
 ## What This Includes
 
-- Original multi-page site structure with Home, About, Services, and Contact pages
+- Original multi-page site structure with Home, About, Services, Contact, Weather, and Todo pages
 - Shared header/footer patterns across the site
 - Weather app using OpenWeatherMap API
 - Search by city with temperature, humidity, wind speed, icon, and description
@@ -22,12 +22,21 @@ project/
 |-- about.html
 |-- services.html
 |-- contact.html
+|-- weather.html
+|-- todo.html
 |-- css/
-|   `-- style.css
+|   |-- base.css
+|   |-- footer.css
+|   |-- header.css
+|   |-- home.css
+|   `-- pages.css
+|-- images/
+|   `-- favicon.svg
 |-- js/
 |   |-- app.js
-|   |-- config.js
-|   |-- script.js
+|   |-- api.js
+|   |-- ui.js
+|   |-- utils.js
 |   |-- todo.js
 |   `-- weather.js
 `-- README.md
@@ -57,3 +66,4 @@ Then open `http://localhost:8000`.
 - The project uses no frameworks.
 - Weather searches are stored locally so the last city returns on refresh.
 - Tasks are saved locally and remain available after reload.
+- The shared layout, navigation, and interaction logic now live in modular CSS and JavaScript files.

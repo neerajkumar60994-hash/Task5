@@ -1,21 +1,14 @@
+import { escapeHtml, formatDate, readStorage, writeStorage } from "./utils.js";
+
 const storageKey = "api-lab-todo-tasks";
 
 function uid() {
   return `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
 function loadTasks() {
   try {
-    const raw = localStorage.getItem(storageKey);
+    const raw = readStorage(storageKey, "[]");
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch {
@@ -24,7 +17,7 @@ function loadTasks() {
 }
 
 function saveTasks(tasks) {
-  localStorage.setItem(storageKey, JSON.stringify(tasks));
+  writeStorage(storageKey, JSON.stringify(tasks));
 }
 
 export function initTodoApp() {
@@ -64,53 +57,52 @@ export function initTodoApp() {
       return;
     }
 
-    list.innerHTML = filtered.map((task) => {
-      const dateLabel = new Date(task.createdAt).toLocaleDateString(undefined, {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
+    list.innerHTML = filtered
+      .map((task) => {
+        const dateLabel = formatDate(task.createdAt);
 
-      if (editingId === task.id) {
+        if (editingId === task.id) {
+          return `
+            <li class="todo-item ${task.completed ? "is-completed" : ""}">
+              <form class="todo-edit-form" data-edit-form data-task-id="${task.id}">
+                <div class="todo-edit-row">
+                  <input type="text" name="task" value="${escapeHtml(task.text)}" aria-label="Edit task">
+                  <button class="todo-save" type="submit">Save</button>
+                  <button class="todo-cancel" type="button" data-action="cancel-edit">Cancel</button>
+                </div>
+              </form>
+            </li>
+          `;
+        }
+
         return `
-          <li class="todo-item ${task.completed ? "is-completed" : ""}">
-            <form class="todo-edit-form" data-edit-form data-task-id="${task.id}">
-              <div class="todo-edit-row">
-                <input type="text" name="task" value="${escapeHtml(task.text)}" aria-label="Edit task">
-                <button class="todo-save" type="submit">Save</button>
-                <button class="todo-cancel" type="button" data-action="cancel-edit">Cancel</button>
+          <li class="todo-item ${task.completed ? "is-completed" : ""}" data-task-id="${task.id}">
+            <div class="todo-item__row">
+              <input class="todo-check" type="checkbox" data-action="toggle" ${task.completed ? "checked" : ""} aria-label="Mark task complete">
+              <div>
+                <div class="todo-text">${escapeHtml(task.text)}</div>
+                <div class="todo-meta">
+                  <span>${dateLabel}</span>
+                  <span>-</span>
+                  <span>${task.completed ? "Completed" : "Active"}</span>
+                </div>
               </div>
-            </form>
+              <div class="todo-actions">
+                <button class="todo-action" type="button" data-action="edit">Edit</button>
+                <button class="todo-action todo-action--danger" type="button" data-action="delete">Delete</button>
+              </div>
+            </div>
           </li>
         `;
-      }
-
-      return `
-        <li class="todo-item ${task.completed ? "is-completed" : ""}" data-task-id="${task.id}">
-          <div class="todo-item__row">
-            <input class="todo-check" type="checkbox" data-action="toggle" ${task.completed ? "checked" : ""} aria-label="Mark task complete">
-            <div>
-              <div class="todo-text">${escapeHtml(task.text)}</div>
-              <div class="todo-meta">
-                <span>${dateLabel}</span>
-                <span>-</span>
-                <span>${task.completed ? "Completed" : "Active"}</span>
-              </div>
-            </div>
-            <div class="todo-actions">
-              <button class="todo-action" type="button" data-action="edit">Edit</button>
-              <button class="todo-action todo-action--danger" type="button" data-action="delete">Delete</button>
-            </div>
-          </div>
-        </li>
-      `;
-    }).join("");
+      })
+      .join("");
   }
 
   function setFilter(nextFilter) {
     filter = nextFilter;
     filterButtons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.filter === nextFilter);
+      button.setAttribute("aria-pressed", String(button.dataset.filter === nextFilter));
     });
     render();
   }
@@ -127,7 +119,7 @@ export function initTodoApp() {
   }
 
   function toggleTask(id) {
-    tasks = tasks.map((task) => task.id === id ? { ...task, completed: !task.completed } : task);
+    tasks = tasks.map((task) => (task.id === id ? { ...task, completed: !task.completed } : task));
     saveTasks(tasks);
     render();
   }
@@ -191,7 +183,7 @@ export function initTodoApp() {
     const value = new FormData(editForm).get("task")?.toString().trim() ?? "";
     if (!value) return;
 
-    tasks = tasks.map((task) => task.id === id ? { ...task, text: value } : task);
+    tasks = tasks.map((task) => (task.id === id ? { ...task, text: value } : task));
     editingId = null;
     saveTasks(tasks);
     render();
@@ -201,5 +193,5 @@ export function initTodoApp() {
     button.addEventListener("click", () => setFilter(button.dataset.filter || "all"));
   });
 
-  render();
+  setFilter(filter);
 }

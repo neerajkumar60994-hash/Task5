@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Todo list page with add, edit, delete, complete, and filter support.">
+  <meta name="description" content="Organize tasks with the ApexPlanet todo app, including add, edit, delete, complete, and filter support.">
+  <meta name="keywords" content="ApexPlanet, todo app, task manager, localStorage, JavaScript, productivity">
+  <meta name="author" content="ApexPlanet">
+  <meta property="og:title" content="ApexPlanet | Todo">
+  <meta property="og:description" content="Organize tasks with the ApexPlanet todo app, including add, edit, delete, complete, and filter support.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/favicon.svg">
+  <meta name="theme-color" content="#0f766e">
   <title>ApexPlanet | Todo</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -38,7 +49,7 @@
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
           <a href="weather.html">Weather</a>
-          <a class="active" href="todo.html">Todo</a>
+          <a class="active" href="todo.html" aria-current="page">Todo</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -74,7 +85,7 @@
           </form>
 
           <div class="todo-toolbar">
-            <div class="filter-group" role="tablist" aria-label="Todo filters">
+            <div class="filter-group" role="group" aria-label="Todo filters">
               <button class="filter-btn is-active" type="button" data-filter="all">All</button>
               <button class="filter-btn" type="button" data-filter="active">Active</button>
               <button class="filter-btn" type="button" data-filter="completed">Completed</button>
@@ -124,7 +135,6 @@
   </footer>
 
   <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">Top</button>
-  <script src="js/script.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

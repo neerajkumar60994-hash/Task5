@@ -1,0 +1,343 @@
+.about-profile img,
+.gallery-item img {
+  width: 100%;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.skills-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.skills-list li {
+  margin-left: 0.2rem;
+}
+
+.gallery-item {
+  text-align: center;
+}
+
+.gallery-item figcaption {
+  margin-top: 0.9rem;
+  font-weight: 800;
+}
+
+.pricing-grid,
+.faq-grid,
+.map-grid,
+.contact-map-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.pricing-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.price {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+.plan-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+  color: var(--primary);
+  font-size: 0.82rem;
+}
+
+.pricing-card ul,
+.benefits ol {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item p {
+  margin-bottom: 0;
+}
+
+.contact-grid {
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+}
+
+.contact-info,
+.contact-support {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact-mini-card {
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.contact-mini-card strong {
+  display: block;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contact-map {
+  padding: 1.4rem;
+}
+
+.contact-map iframe,
+.map-card iframe {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: var(--surface-strong);
+}
+
+.weather-shell,
+.todo-shell {
+  padding: 1.4rem;
+}
+
+.weather-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+  background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+}
+
+.result-placeholder {
+  margin: 0;
+}
+
+.weather-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.weather-city {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.weather-description {
+  margin: 0.15rem 0 0;
+  text-transform: capitalize;
+}
+
+.weather-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.weather-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.weather-stat {
+  padding: 0.9rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+}
+
+.weather-stat strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.08rem;
+}
+
+.todo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 0.95rem;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+}
+
+.filter-btn {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.filter-btn.is-active,
+.filter-btn:focus-visible {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+}
+
+.todo-count {
+  margin: 0;
+  font-weight: 700;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.todo-item {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+}
+
+.todo-item.is-completed .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-item__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.todo-check {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.25rem;
+  accent-color: var(--primary);
+}
+
+.todo-text {
+  word-break: break-word;
+  font-weight: 700;
+}
+
+.todo-meta {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.todo-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+}
+
+.todo-action,
+.todo-save,
+.todo-cancel {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.6rem 0.85rem;
+  font-weight: 800;
+}
+
+.todo-action--danger {
+  color: var(--danger);
+}
+
+.todo-edit-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.todo-edit-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.6rem;
+}
+
+.todo-empty {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  border-radius: 18px;
+  border: 1px dashed var(--border);
+  background: color-mix(in srgb, var(--surface-strong) 86%, transparent);
+}
+
+@media (max-width: 900px) {
+  .gallery-grid,
+  .pricing-grid,
+  .faq-grid,
+  .map-grid,
+  .contact-grid,
+  .contact-map-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .todo-item__row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .todo-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .weather-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-toolbar {
+    align-items: flex-start;
+  }
+
+  .todo-edit-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A responsive internship website built with HTML, CSS, and vanilla JavaScript.">
-  <meta name="author" content="Portfolio Project">
+  <meta name="description" content="ApexPlanet is a responsive portfolio and internship website focused on performance, accessibility, and polished front-end experiences.">
+  <meta name="keywords" content="ApexPlanet, portfolio website, responsive design, front-end development, HTML, CSS, JavaScript">
+  <meta name="author" content="ApexPlanet">
+  <meta property="og:title" content="ApexPlanet | Home">
+  <meta property="og:description" content="ApexPlanet is a responsive portfolio and internship website focused on performance, accessibility, and polished front-end experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/favicon.svg">
+  <meta name="theme-color" content="#0f766e">
   <title>ApexPlanet | Home</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,7 +46,7 @@
 
       <div class="nav-panel" id="primary-navigation" data-nav-panel>
         <nav class="site-nav" aria-label="Primary">
-          <a class="active" href="index.html">Home</a>
+          <a class="active" href="index.html" aria-current="page">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
           <a href="weather.html">Weather</a>
@@ -80,7 +91,7 @@
 
         <div class="hero-visual reveal">
           <div class="portrait-card">
-            <img src="images/profile.svg" alt="Portrait illustration of a creative developer">
+            <img src="images/profile.svg" alt="Portrait illustration of a creative developer" fetchpriority="high" decoding="async">
             <div class="portrait-card__meta">
               <span>Available for freelance work</span>
               <strong>UI, Front-End, Motion</strong>
@@ -187,21 +198,21 @@
           <div class="carousel__viewport">
             <div class="carousel__track" data-carousel-track>
               <figure class="carousel__slide is-active">
-                <img src="images/gallery-growth.svg" alt="Dashboard concept for growth analytics">
+                <img src="images/gallery-growth.svg" alt="Dashboard concept for growth analytics" loading="lazy" decoding="async">
                 <figcaption>
                   <span>Growth dashboard</span>
                   <strong>Data-led landing page with clear metrics and call-to-action focus.</strong>
                 </figcaption>
               </figure>
               <figure class="carousel__slide">
-                <img src="images/gallery-brand.svg" alt="Brand storytelling concept">
+                <img src="images/gallery-brand.svg" alt="Brand storytelling concept" loading="lazy" decoding="async">
                 <figcaption>
                   <span>Brand story</span>
                   <strong>Editorial layout with strong typography and layered visual hierarchy.</strong>
                 </figcaption>
               </figure>
               <figure class="carousel__slide">
-                <img src="images/gallery-team.svg" alt="Team collaboration concept">
+                <img src="images/gallery-team.svg" alt="Team collaboration concept" loading="lazy" decoding="async">
                 <figcaption>
                   <span>Team showcase</span>
                   <strong>People-first portfolio section designed to build trust quickly.</strong>
@@ -219,7 +230,7 @@
 
         <div class="projects-grid">
           <article class="project-card reveal">
-            <img src="images/gallery-growth.svg" alt="Analytics project preview">
+            <img src="images/gallery-growth.svg" alt="Analytics project preview" loading="lazy" decoding="async">
             <div class="project-card__body">
               <h3>Growth Dashboard</h3>
               <p>A responsive dashboard concept that focuses on metrics, momentum, and a crisp content layout.</p>
@@ -228,7 +239,7 @@
           </article>
 
           <article class="project-card reveal">
-            <img src="images/gallery-brand.svg" alt="Brand storytelling project preview">
+            <img src="images/gallery-brand.svg" alt="Brand storytelling project preview" loading="lazy" decoding="async">
             <div class="project-card__body">
               <h3>Brand Story</h3>
               <p>An editorial portfolio concept with premium spacing, strong type, and polished callouts.</p>
@@ -237,7 +248,7 @@
           </article>
 
           <article class="project-card reveal">
-            <img src="images/gallery-team.svg" alt="Team portfolio project preview">
+            <img src="images/gallery-team.svg" alt="Team portfolio project preview" loading="lazy" decoding="async">
             <div class="project-card__body">
               <h3>Team Showcase</h3>
               <p>A warm and collaborative layout that highlights services, trust, and client-facing clarity.</p>
@@ -329,9 +340,11 @@
           <article class="contact-mini-card reveal">
             <span>Office Hours</span>
             <table class="hours-table">
-              <tr><td>Monday - Friday</td><td>9:00 AM - 6:00 PM</td></tr>
-              <tr><td>Saturday</td><td>10:00 AM - 2:00 PM</td></tr>
-              <tr><td>Sunday</td><td>Closed</td></tr>
+              <tbody>
+                <tr><td>Monday - Friday</td><td>9:00 AM - 6:00 PM</td></tr>
+                <tr><td>Saturday</td><td>10:00 AM - 2:00 PM</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+              </tbody>
             </table>
           </article>
         </div>
@@ -399,7 +412,7 @@
         <li>Strong visual hierarchy for quick scanning</li>
         <li>Built for desktop and mobile presentation</li>
       </ul>
-      <img src="images/gallery-growth.svg" alt="Growth dashboard preview">
+      <img src="images/gallery-growth.svg" alt="Growth dashboard preview" loading="lazy" decoding="async">
     </article>
     <article data-project-key="brand">
       <h3>Brand Story</h3>
@@ -409,7 +422,7 @@
         <li>Elegant spacing and composition</li>
         <li>Great fit for personal brands</li>
       </ul>
-      <img src="images/gallery-brand.svg" alt="Brand story preview">
+      <img src="images/gallery-brand.svg" alt="Brand story preview" loading="lazy" decoding="async">
     </article>
     <article data-project-key="team">
       <h3>Team Showcase</h3>
@@ -419,11 +432,10 @@
         <li>Designed for service positioning</li>
         <li>Pairs well with testimonials and metrics</li>
       </ul>
-      <img src="images/gallery-team.svg" alt="Team showcase preview">
+      <img src="images/gallery-team.svg" alt="Team showcase preview" loading="lazy" decoding="async">
     </article>
   </template>
 
-  <script src="js/script.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

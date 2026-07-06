@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Weather check page with OpenWeatherMap search, live conditions, and localStorage support.">
+  <meta name="description" content="Search any city with the ApexPlanet weather page to view live conditions powered by OpenWeatherMap.">
+  <meta name="keywords" content="ApexPlanet, weather app, OpenWeatherMap, live weather, localStorage, JavaScript">
+  <meta name="author" content="ApexPlanet">
+  <meta property="og:title" content="ApexPlanet | Weather">
+  <meta property="og:description" content="Search any city with the ApexPlanet weather page to view live conditions powered by OpenWeatherMap.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/favicon.svg">
+  <meta name="theme-color" content="#0f766e">
   <title>ApexPlanet | Weather</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -37,7 +48,7 @@
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
-          <a class="active" href="weather.html">Weather</a>
+          <a class="active" href="weather.html" aria-current="page">Weather</a>
           <a href="todo.html">Todo</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -118,7 +129,6 @@
   </footer>
 
   <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">Top</button>
-  <script src="js/script.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
