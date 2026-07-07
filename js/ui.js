@@ -215,12 +215,15 @@ function initProjectModal() {
     image.src = data.image;
     image.alt = data.imageAlt;
     points.innerHTML = data.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
-    modal.querySelector(".modal__close")?.setAttribute("aria-label", "Close project details");
-    modal.querySelector(".modal__close")?.replaceChildren(document.createTextNode("×"));
+    const closeButton = modal.querySelector(".modal__close");
+    closeButton?.setAttribute("aria-label", "Close project details");
+    if (closeButton) {
+      closeButton.textContent = "\u00D7";
+    }
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     body.style.overflow = "hidden";
-    modal.querySelector(".modal__close")?.focus();
+    closeButton?.focus();
   }
 
   function hideModal() {
